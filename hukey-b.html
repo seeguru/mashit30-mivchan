@@ -10,6 +10,7 @@ body{margin:0;background:#1f2a46;color:#fff;font:16px/1.5 system-ui,"Noto Sans H
 .ttl{flex:1;text-align:center;color:#8fa6d6;font-size:17px}
 .ttl .pos{display:block;font-size:15px;margin-top:2px}
 .home{color:#9fb3d9;font-size:14px;text-decoration:none}
+.mapbtn{background:#3a4f78;color:#fff;border:0;border-radius:14px;padding:5px 11px;font:13px inherit;cursor:pointer;white-space:nowrap}
 main{flex:1;padding:8px 16px 0;max-width:620px;margin:0 auto;width:100%}
 .qt{font-size:18px;font-weight:700;line-height:1.45;margin:10px 0 0}
 .star{text-align:center;color:#d8e2f4;font-size:13px;margin:14px 0 18px;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -47,6 +48,7 @@ nav button{background:#2f80ed;color:#fff;border:0;border-radius:22px;padding:11p
 nav button.alt{background:#3a4f78}
 </style></head><body>
 <div class="top"><a class="home" href="index.html">כל המבחנים</a>
+<button class="mapbtn" onclick="openCircle()">מעגל מצבים</button>
 <span class="ttl">חוקי דרך · חלק ב<span class="pos"><b id="qn">1</b> / 40</span></span>
 <span class="dots">&#8942;</span></div>
 <div class="score"><span>נכון <b id="cOk">0</b></span><span>שגוי <b id="cBad">0</b></span>
@@ -98,6 +100,7 @@ function paint(k){
 function pick(k,j){ if(ans[k]!==undefined) return; ans[k]=j;
   const o=D[k].o[j]; o.c?ok++:bad++; if(o.d) fatal++;
   cOk.textContent=ok;cBad.textContent=bad;cFatal.textContent=fatal; paint(k); }
+function openCircle(){ if(!CIRCLE) return; zimg.src='data:image/png;base64,'+CIRCLE; zoom.classList.add('on'); }
 function go(d){ i=Math.max(0,Math.min(pool.length-1,i+d)); render(); window.scrollTo(0,0); }
 function wrongOnly(){
   const w=D.map((_,k)=>k).filter(k=>ans[k]!==undefined&&!D[k].o[ans[k]].c);
