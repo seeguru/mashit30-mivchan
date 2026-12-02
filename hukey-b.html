@@ -21,7 +21,13 @@ main{flex:1;padding:8px 16px 0;max-width:620px;margin:0 auto;width:100%}
 .opt.bad{background:#e2574c;border-color:#e2574c}
 .pics{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:16px 0 4px}
 .pic{text-align:center}
-.pic img{display:block;background:#fff;border-radius:6px;max-width:150px;height:auto}
+.pic img{display:block;background:#fff;border-radius:6px;max-width:150px;height:auto;cursor:zoom-in}
+.pic.circ img{max-width:110px}
+#zoom{position:fixed;inset:0;background:rgba(10,14,24,.92);display:none;align-items:center;
+      justify-content:center;z-index:50;padding:16px}
+#zoom.on{display:flex}
+#zoom img{max-width:100%;max-height:88vh;background:#fff;border-radius:12px}
+#zoom .x{position:absolute;top:14px;left:16px;color:#fff;font-size:30px;line-height:1;cursor:pointer;background:none;border:0}
 .pic b{display:block;margin-top:4px;font-size:19px}
 .fb{margin:14px 0 0;font-size:15px;display:none}.fb.on{display:block}
 .fatal{background:#7a1111;border:1.5px solid #ff4d4d;border-radius:12px;padding:11px 13px;margin-top:10px;font-weight:700}
@@ -46,6 +52,7 @@ nav button.alt{background:#3a4f78}
 <div class="score"><span>נכון <b id="cOk">0</b></span><span>שגוי <b id="cBad">0</b></span>
 <span class="f">תשובות פוסלות <b id="cFatal">0</b></span></div>
 <main id="card"></main>
+<div id="zoom" onclick="this.classList.remove('on')"><button class="x">&times;</button><img id="zimg" alt=""></div>
 <nav>
 <button onclick="go(1)">הבא</button>
 <button class="alt" onclick="go(10)">10+</button>
@@ -62,7 +69,8 @@ function render(){
   let pics=it.p.map(p=>`<div class="pic"><img alt="תמונה ${p}" src="data:image/png;base64,${IMGS[p]}"><b>${p}</b></div>`).join('');
   const hasFatal=it.o.some(x=>x.d);
   const star=hasFatal?`<div class="star"><i>&#10033;</i>שאלה פוסלת</div>`:`<div class="sp"></div>`;
-  const circ=(it.circ&&CIRCLE)?`<details><summary>מעגל מצבים</summary><img src="data:image/png;base64,${CIRCLE}"></details>`:'';
+  if(it.circ&&CIRCLE) pics+=`<div class="pic circ"><img alt="מעגל מצבים" src="data:image/png;base64,${CIRCLE}"><b style="font-size:13px">מעגל מצבים</b></div>`;
+  const circ='';
   const vb = it.vid
     ? `<div class="vidbox"><div class="lbl">וידאו של השאלה · מתחיל מהתוכן, בלי ברכת הפתיחה</div>
        <iframe loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
@@ -72,6 +80,7 @@ function render(){
   card.innerHTML=`<div class="qt">(${it.n}) ${it.q}</div>${star}<div id="opts"></div>${pics?`<div class="pics">${pics}</div>`:''}<div class="fb" id="fb"></div>${circ}${vb}`;
   const box=document.getElementById('opts');
   it.o.forEach((o,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=o.t;b.onclick=()=>pick(k,j);box.appendChild(b);});
+  card.querySelectorAll('.pic img').forEach(im=>im.onclick=()=>{zimg.src=im.src;zoom.classList.add('on');});
   if(ans[k]!==undefined) paint(k);
 }
 function paint(k){
