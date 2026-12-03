@@ -55,7 +55,7 @@ nav button.alt{background:#3a4f78}
 <div class="score"><span>נכון <b id="cOk">0</b></span><span>שגוי <b id="cBad">0</b></span>
 <span class="f">תשובות פוסלות <b id="cFatal">0</b></span></div>
 <main id="card"></main>
-<div id="zoom" onclick="this.classList.remove('on')"><button class="x">&times;</button><img id="zimg" alt=""></div>
+<div id="zoom" onclick="closeZoom()"><button class="x">&times;</button><img id="zimg" alt=""></div>
 <nav>
 <button onclick="go(1)">הבא</button>
 <button class="alt" onclick="go(10)">10+</button>
@@ -85,7 +85,7 @@ function render(){
   card.innerHTML=`<div class="qt">(${it.n}) ${it.q}</div>${star}<div id="opts"></div>${pics?`<div class="pics">${pics}</div>`:''}<div class="fb" id="fb"></div>${circ}${vb}`;
   const box=document.getElementById('opts');
   it.o.forEach((o,j)=>{const b=document.createElement('button');b.className='opt';b.textContent=o.t;b.onclick=()=>pick(k,j);box.appendChild(b);});
-  card.querySelectorAll('.pic img').forEach(im=>im.onclick=()=>{zimg.src=im.src;zoom.classList.add('on');});
+  card.querySelectorAll('.pic img').forEach(im=>im.onclick=()=>openZoom(im.src));
   if(ans[k]!==undefined) paint(k);
 }
 function paint(k){
@@ -104,7 +104,11 @@ function pick(k,j){ if(ans[k]!==undefined) return; ans[k]=j;
   const o=D[k].o[j]; o.c?ok++:bad++; if(o.d) fatal++;
   cOk.textContent=ok;cBad.textContent=bad;cFatal.textContent=fatal; paint(k);
   if(o.c && i<pool.length-1){ clearTimeout(adv); adv=setTimeout(()=>{adv=0; if(pool[i]===k) slide(1);},ADV_MS); } }
-function openCircle(){ if(!CIRCLE) return; zimg.src='data:image/png;base64,'+CIRCLE; zoom.classList.add('on'); }
+function openCircle(){ if(!CIRCLE) return; openZoom('data:image/png;base64,'+CIRCLE); }
+// full-screen picture owns one history step: the phone's Back closes the picture, not the test
+function openZoom(src){ zimg.src=src; if(zoom.classList.contains('on')) return; zoom.classList.add('on'); history.pushState({zoom:1},''); }
+function closeZoom(){ if(!zoom.classList.contains('on')) return; zoom.classList.remove('on'); if(history.state&&history.state.zoom) history.back(); }
+window.addEventListener('popstate',()=>{ zoom.classList.remove('on'); });
 function go(d){ clearTimeout(adv); adv=0; i=Math.max(0,Math.min(pool.length-1,i+d)); render(); window.scrollTo(0,0); }
 function slide(d){              // card leaves to one side, the next one comes in from the other
   clearTimeout(adv); adv=0;
