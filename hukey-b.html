@@ -111,7 +111,7 @@ function slide(d){              // card leaves to one side, the next one comes i
   const ni=i+d;
   if(busy||ni<0||ni>=pool.length){ back(); return; }
   busy=true;
-  const out=(d>0?-1:1)*(card.offsetWidth+40);
+  const out=(d>0?1:-1)*(card.offsetWidth+40);   // RTL: next leaves to the right, comes in from the left
   card.style.transition='transform .18s ease-in'; card.style.transform=`translateX(${out}px)`;
   setTimeout(()=>{
     i=ni; render(); window.scrollTo(0,0);
@@ -123,7 +123,7 @@ function slide(d){              // card leaves to one side, the next one comes i
 }
 function back(){ card.style.transition='transform .2s ease-out'; card.style.transform='translateX(0)';
   setTimeout(()=>{ if(!busy){card.style.transition=''; card.style.transform='';} },220); }
-// swipe: finger to the left = next (הבא), to the right = previous (הקודם); the card follows the finger
+// swipe, Hebrew (RTL) direction: finger to the right = next (הבא), to the left = previous (הקודם); the card follows the finger
 document.addEventListener('touchstart',e=>{
   if(busy||zoom.classList.contains('on')||e.touches.length>1){tx=null;return;}
   const p=e.touches[0]; tx={x:p.clientX,y:p.clientY,t:Date.now(),m:null,dx:0};
@@ -138,13 +138,13 @@ document.addEventListener('touchmove',e=>{
   }
   if(tx.m!=='h') return;
   if(e.cancelable) e.preventDefault();
-  const edge=(dx<0&&i>=pool.length-1)||(dx>0&&i<=0);
+  const edge=(dx>0&&i>=pool.length-1)||(dx<0&&i<=0);
   tx.dx=dx; card.style.transform=`translateX(${edge?dx*.3:dx}px)`;
 },{passive:false});
 function swipeEnd(){
   if(!tx||tx.m!=='h'){ tx=null; return; }
   const dx=tx.dx, v=Math.abs(dx)/Math.max(1,Date.now()-tx.t); tx=null; lastSwipe=Date.now();
-  const d=dx<0?1:-1, ni=i+d;
+  const d=dx>0?1:-1, ni=i+d;
   if((Math.abs(dx)>card.offsetWidth*.22||(Math.abs(dx)>35&&v>.35))&&ni>=0&&ni<pool.length) slide(d); else back();
 }
 document.addEventListener('touchend',swipeEnd);
