@@ -68,7 +68,7 @@ let i=0, ans={}, pool=D.map((_,k)=>k), ok=0, bad=0, fatal=0;
 function render(){
   const k=pool[i], it=D[k];
   qn.textContent=i+1;
-  let pics=it.p.map(p=>`<div class="pic"><img alt="תמונה ${p}" src="data:image/png;base64,${IMGS[p]}"><b>${p}</b></div>`).join('');
+  let pics=it.p.map(p=>`<div class="pic"><img alt="${(it.pl&&it.pl[p])||('תמונה '+p)}" src="data:image/png;base64,${IMGS[p]}"><b>${(it.pl&&it.pl[p])||p}</b></div>`).join('');
   const hasFatal=it.o.some(x=>x.d);
   const star=hasFatal?`<div class="star"><i>&#10033;</i>שאלה פוסלת</div>`:`<div class="sp"></div>`;
   if(it.circ&&CIRCLE) pics+=`<div class="pic circ"><img alt="מעגל מצבים" src="data:image/png;base64,${CIRCLE}"><b style="font-size:13px">מעגל מצבים</b></div>`;
