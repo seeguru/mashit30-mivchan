@@ -1,66 +1,85 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>מבחנים · ימאות ג' · משיט 30</title><style>
-*{box-sizing:border-box}
-body{margin:0;background:#1f2a46;color:#fff;font:16px/1.55 system-ui,"Noto Sans Hebrew",Arial,sans-serif}
-header{padding:20px 16px 8px;text-align:center}
-h1{margin:0;font-size:20px}
-.sub{color:#8fa6d6;font-size:14px;margin-top:6px}
-main{max-width:620px;margin:0 auto;padding:10px 16px 40px}
-.card{display:block;text-decoration:none;color:#fff;background:#243457;border:1.5px solid #3e5a93;
-      border-radius:16px;padding:14px 16px;margin:0 0 12px}
-.card:active{background:#2b3f69}
-.h{display:flex;align-items:center;gap:10px}
-.num{background:#2f80ed;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;
-     justify-content:center;font-weight:700;font-size:15px;flex:0 0 28px}
-.t{font-size:18px;font-weight:700}
-.m{color:#cfe0f7;font-size:14px;margin-top:8px}
-.m2{color:#8fa6d6;font-size:12px;margin-top:6px}
-.note{color:#d8e2f4;font-size:14px;margin-top:6px}
-.ru{color:#8fa6d6;font-size:13px;margin-top:4px}
-.bad{background:#7a1111;border:1px solid #ff4d4d;border-radius:10px;padding:2px 8px;font-size:12px;margin-right:6px}
-footer{color:#7d8ea8;font-size:12px;text-align:center;padding:0 16px 40px;line-height:1.7}
+<title>מבחנים · ימאות ג' · משיט 30</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--navy:#0E2433;--sand:#F7F4EE;--line:#E2E7EA;--ink:#3E5566;--muted:#5F7383;--sea:#0B6E70;--sea2:#E2F1F0;--ok:#167A43;--okbg:#E4F4EA;--bad:#B93A2E;--badbg:#FBE8E5;--fatal:#8E1B12;--amber:#8A5300;--amberbg:#FFF3E0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden;overscroll-behavior-x:none}body{overflow-x:clip}
+body{margin:0;background:var(--sand);color:var(--navy);font:17px/1.55 Heebo,system-ui,"Noto Sans Hebrew",Arial,sans-serif;min-height:100vh}
+header{padding:28px 16px 6px;max-width:640px;margin:0 auto}
+.eyebrow{color:var(--sea);font-weight:700;font-size:14px}
+h1{margin:4px 0 0;font-size:28px;font-weight:800;line-height:1.25}
+.sub{color:var(--muted);font-size:15px;margin-top:6px}
+.ov{margin-top:16px;background:var(--navy);color:#fff;border-radius:18px;padding:14px 16px}
+.ov .r{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:#BFD3DC}
+.ov .r b{color:#fff;font-size:20px}
+.ov .track{height:8px;background:#22445A;border-radius:8px;overflow:hidden;margin-top:10px}
+.ov .fill{height:100%;width:0;background:#4CC3BC;border-radius:8px}
+main{max-width:640px;margin:0 auto;padding:12px 16px 32px}
+.card{display:block;text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 12px;box-shadow:0 4px 16px rgba(14,36,51,.05)}
+.card:active{background:var(--sea2)}
+.h{display:flex;align-items:center;gap:12px}
+.num{background:var(--sea);color:#fff;border-radius:12px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex:0 0 34px}
+.t{font-size:19px;font-weight:700}
+.m{color:var(--ink);font-size:14px;margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bad{background:var(--badbg);color:var(--fatal);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.note{color:var(--navy);font-size:15px;margin-top:6px}
+.ru{color:var(--muted);font-size:13px;margin-top:2px}
+.m2{color:var(--muted);font-size:12px;margin-top:6px}
+.pg{margin-top:12px;display:none}.pg.on{display:block}
+.pg .track{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.pg .fill{height:100%;background:var(--sea);border-radius:6px}
+.pg .lab{font-size:12px;color:var(--muted);margin-top:5px}
+.pg.done .fill{background:var(--ok)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:0 16px 40px;line-height:1.8}
 </style></head><body>
-<header><h1>ימאות ג' · מבחני תרגול</h1>
-<div class="sub">343 שאלות המאגר, מחולקות לפי עדיפות</div></header>
+<header><div class="eyebrow">מבחני תרגול</div><h1>ימאות ג׳</h1>
+<div class="sub">343 שאלות המאגר, מחולקות ל-7 מבחנים לפי עדיפות. ההתקדמות נשמרת בטלפון.</div>
+<div class="ov" id="overall"><div class="r"><span>ההתקדמות שלך</span><span><b id="ovA">0</b> / 343</span></div><div class="track"><div class="fill" id="ovF"></div></div></div></header>
 <main><a class="card" href="poslot.html">
 <div class="h"><span class="num">1</span><span class="t">שאלות פוסלות</span></div>
 <div class="m">51 שאלות <span class="bad">94 תשובות פוסלות</span></div>
 <div class="note">להתחיל מכאן. כל תשובה מסומנת כאן מפילה את המבחן במקום</div>
 <div class="ru">Дисквалифицирующие. Неверный ответ валит экзамен на месте</div>
-<div class="m2">תמונות ב-36 שאלות · וידאו ב-51 שאלות</div></a><a class="card" href="hukey-a.html">
+<div class="m2">תמונות ב-36 שאלות · וידאו ב-51 שאלות</div><div class="pg" data-p="poslot.html"><div class="track"><div class="fill"></div></div><div class="lab"></div></div></a><a class="card" href="hukey-a.html">
 <div class="h"><span class="num">2</span><span class="t">חוקי דרך · חלק א</span></div>
 <div class="m">31 שאלות </div>
 <div class="note">עדיפות שנייה. אורות, סימני יום וצפירות, שם רוב הטעויות שלכם</div>
 <div class="ru">Правила расхождения, часть 1: огни, знаки, сигналы</div>
-<div class="m2">תמונות ב-26 שאלות · וידאו ב-29 שאלות</div></a><a class="card" href="hukey-b.html">
+<div class="m2">תמונות ב-26 שאלות · וידאו ב-29 שאלות</div><div class="pg" data-p="hukey-a.html"><div class="track"><div class="fill"></div></div><div class="lab"></div></div></a><a class="card" href="hukey-b.html">
 <div class="h"><span class="num">3</span><span class="t">חוקי דרך · חלק ב</span></div>
 <div class="m">36 שאלות </div>
 <div class="note">המשך חוקי דרך</div>
 <div class="ru">Правила расхождения, часть 2</div>
-<div class="m2">תמונות ב-5 שאלות · וידאו ב-35 שאלות</div></a><a class="card" href="betihut.html">
+<div class="m2">תמונות ב-5 שאלות · וידאו ב-35 שאלות</div><div class="pg" data-p="hukey-b.html"><div class="track"><div class="fill"></div></div><div class="lab"></div></div></a><a class="card" href="betihut.html">
 <div class="h"><span class="num">4</span><span class="t">בטיחות בהפלגה</span></div>
 <div class="m">55 שאלות </div>
 <div class="note">בטיחות בהפלגה</div>
 <div class="ru">Безопасность плавания</div>
-<div class="m2">תמונות ב-3 שאלות · וידאו ב-47 שאלות</div></a><a class="card" href="klali.html">
+<div class="m2">תמונות ב-3 שאלות · וידאו ב-47 שאלות</div><div class="pg" data-p="betihut.html"><div class="track"><div class="fill"></div></div><div class="lab"></div></div></a><a class="card" href="klali.html">
 <div class="h"><span class="num">5</span><span class="t">כללי</span></div>
 <div class="m">63 שאלות </div>
 <div class="note">שאלות כלליות</div>
 <div class="ru">Общие вопросы</div>
-<div class="m2">תמונות ב-3 שאלות · וידאו ב-59 שאלות</div></a><a class="card" href="mezeg.html">
+<div class="m2">תמונות ב-3 שאלות · וידאו ב-59 שאלות</div><div class="pg" data-p="klali.html"><div class="track"><div class="fill"></div></div><div class="lab"></div></div></a><a class="card" href="mezeg.html">
 <div class="h"><span class="num">6</span><span class="t">תחזית מזג אוויר</span></div>
 <div class="m">57 שאלות </div>
 <div class="note">מטאורולוגיה, הכי מעט סיכון</div>
 <div class="ru">Метеорология и прогноз</div>
-<div class="m2">תמונות ב-0 שאלות · וידאו ב-53 שאלות</div></a><a class="card" href="nohalim.html">
+<div class="m2">תמונות ב-0 שאלות · וידאו ב-53 שאלות</div><div class="pg" data-p="mezeg.html"><div class="track"><div class="fill"></div></div><div class="lab"></div></div></a><a class="card" href="nohalim.html">
 <div class="h"><span class="num">7</span><span class="t">נהלים, מצוקה, כיבוי אש</span></div>
 <div class="m">50 שאלות </div>
 <div class="note">נהלים ונושאים קטנים</div>
 <div class="ru">Процедуры, бедствие, пожар, первая помощь, водолазы, закрытые районы</div>
-<div class="m2">תמונות ב-5 שאלות · וידאו ב-43 שאלות</div></a></main>
+<div class="m2">תמונות ב-5 שאלות · וידאו ב-43 שאלות</div><div class="pg" data-p="nohalim.html"><div class="track"><div class="fill"></div></div><div class="lab"></div></div></a></main>
 <footer>מאגר רספ"ן, נתונים פתוחים data.gov.il (opercraft_tq), פורסם 08.06.2021<br>
 בחירת תשובה המסומנת כפוסלת = כישלון במבחן במקום, ללא קשר לציון<br>
-הדף עובד גם ללא אינטרנט. אינטרנט דרוש רק לסרטונים.</footer>
-</body></html>
+הדף עובד גם ללא אינטרנט. אינטרנט דרוש רק לסרטונים.<br>נבנה על ידי עדן, סוכנת AI</footer>
+<script>
+let A=0;
+document.querySelectorAll('.pg').forEach(el=>{ let s=null; try{s=JSON.parse(localStorage.getItem('m30:'+el.dataset.p)||'null');}catch(e){}
+  if(!s||!s.a) return; A+=s.a; el.classList.add('on'); if(s.a>=s.n) el.classList.add('done');
+  el.querySelector('.fill').style.width=Math.round(s.a/s.n*100)+'%';
+  el.querySelector('.lab').textContent='ענית על '+s.a+' מתוך '+s.n+' · '+Math.round(s.ok/s.a*100)+'% נכון'+(s.fatal?' · '+s.fatal+' פוסלות':''); });
+ovA.textContent=A; ovF.style.width=Math.min(100,A/343*100)+'%';
+</script></body></html>
